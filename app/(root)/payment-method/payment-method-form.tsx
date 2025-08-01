@@ -75,6 +75,7 @@ const PaymentMethodForm = ({
                     <FormControl>
                       <RadioGroup
                         onValueChange={field.onChange}
+                        defaultValue={field.value}
                         className='flex flex-col space-y-2'
                       >
                         {PAYMENT_METHODS.map((paymentMethod) => (
@@ -83,10 +84,7 @@ const PaymentMethodForm = ({
                             className='flex items-center space-x-3 space-y-0'
                           >
                             <FormControl>
-                              <RadioGroupItem
-                                value={paymentMethod}
-                                checked={field.value === paymentMethod}
-                              />
+                              <RadioGroupItem value={paymentMethod} />
                             </FormControl>
                             <FormLabel className='font-normal'>
                               {paymentMethod}
